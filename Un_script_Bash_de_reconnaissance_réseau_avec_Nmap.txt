@@ -1,0 +1,33 @@
+#!/bin/bash
+# ============================================
+# Name: Un_script_Bash_de_reconnaissance_réseau_avec_Nmap.sh
+# Author: Muhindo Kisumba
+# Description: Basic Nmap reconnaissance script
+# ============================================
+
+if [ -z "$1" ]; then
+    echo "Usage: $0 <target_ip>"
+    exit 1
+fi
+
+TARGET=$1
+DATE=$(date +"%Y-%m-%d_%H-%M")
+OUTPUT="nmap_scan_$TARGET_$DATE"
+
+echo "[+] Starting Nmap reconnaissance on $TARGET"
+echo "[+] Output files: $OUTPUT"
+
+# Host discovery
+echo "[+] Host discovery..."
+nmap -sn $TARGET -oN ${OUTPUT}_host_discovery.txt
+
+# Basic port scan
+echo "[+] Port scanning..."
+nmap -sS -T4 $TARGET -oN ${OUTPUT}_ports.txt
+
+# Service & OS detection
+echo "[+] Service and OS detection..."
+nmap -sV -O $TARGET -oN ${OUTPUT}_services_os.txt
+
+echo "[+] Scan completed successfully!"
+
